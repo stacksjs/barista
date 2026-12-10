@@ -58,15 +58,12 @@
     "test:native:store": "bun scripts/native-store-e2e.ts"
   },
   "dependencies": {
-    "@stacksjs/stx": "^0.2.696"
+    "@stacksjs/stx": "^0.2.1025"
   },
   "devDependencies": {
-    "@stacksjs/bumpx": "^0.2.28",
-    "@stacksjs/bunpress": "^0.2.25",
-    "@stacksjs/ts-cloud": "^0.16.69",
-    "@stacksjs/ts-css": "^0.3.19",
-    "better-dx": "^0.2.38",
-    "ts-pantry": "0.11.128"
+    "@stacksjs/ts-cloud": "^0.16.169",
+    "better-dx": "^0.2.47",
+    "ts-pantry": "^0.11.231"
   },
   "git-hooks": {
     "pre-commit": {
