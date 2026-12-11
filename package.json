@@ -58,7 +58,7 @@
     "test:native:store": "bun scripts/native-store-e2e.ts"
   },
   "dependencies": {
-    "@stacksjs/stx": "^0.2.1025"
+    "@stacksjs/stx": "^0.2.1027"
   },
   "devDependencies": {
     "@stacksjs/ts-cloud": "^0.16.169",

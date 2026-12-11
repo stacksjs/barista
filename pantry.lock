@@ -6,10 +6,573 @@
       "version": "1.4.3",
       "resolved": "registry:bun.sh@1.4.3"
     },
-    "craft-native.org@0.0.390": {
+    "bytereef.org/mpdecimal@2.5.1": {
+      "name": "bytereef.org/mpdecimal",
+      "version": "2.5.1",
+      "resolved": "registry:bytereef.org/mpdecimal@2.5.1"
+    },
+    "cairographics.org@1.18.4": {
+      "name": "cairographics.org",
+      "version": "1.18.4",
+      "resolved": "registry:cairographics.org@1.18.4"
+    },
+    "craft-native.org@0.0.592": {
       "name": "craft-native.org",
-      "version": "0.0.390",
-      "resolved": "registry:craft-native.org@0.0.390"
+      "version": "0.0.592",
+      "resolved": "registry:craft-native.org@0.0.592",
+      "artifacts": {
+        "darwin-arm64": "sha256:abfe798a2c9178d5204b5334b45d563cc6fd7d0c6257cd055dc33782e4c07c34"
+      }
+    },
+    "curl.se/ca-certs@2026.3.19": {
+      "name": "curl.se/ca-certs",
+      "version": "2026.3.19",
+      "resolved": "registry:curl.se/ca-certs@2026.3.19"
+    },
+    "debian.org/iso-codes@4.20.1": {
+      "name": "debian.org/iso-codes",
+      "version": "4.20.1",
+      "resolved": "registry:debian.org/iso-codes@4.20.1"
+    },
+    "dri.freedesktop.org@2.4.131": {
+      "name": "dri.freedesktop.org",
+      "version": "2.4.131",
+      "resolved": "registry:dri.freedesktop.org@2.4.131"
+    },
+    "ebassi.github.io/graphene@1.10.8": {
+      "name": "ebassi.github.io/graphene",
+      "version": "1.10.8",
+      "resolved": "registry:ebassi.github.io/graphene@1.10.8"
+    },
+    "elfutils.org@0.194.0.1": {
+      "name": "elfutils.org",
+      "version": "0.194.0.1",
+      "resolved": "registry:elfutils.org@0.194.0.1"
+    },
+    "facebook.com/zstd@1.5.7.2": {
+      "name": "facebook.com/zstd",
+      "version": "1.5.7.2",
+      "resolved": "registry:facebook.com/zstd@1.5.7.2"
+    },
+    "freedesktop.org/XKeyboardConfig@2.47.0": {
+      "name": "freedesktop.org/XKeyboardConfig",
+      "version": "2.47.0",
+      "resolved": "registry:freedesktop.org/XKeyboardConfig@2.47.0"
+    },
+    "freedesktop.org/at-spi2-atk@2.38.0": {
+      "name": "freedesktop.org/at-spi2-atk",
+      "version": "2.38.0",
+      "resolved": "registry:freedesktop.org/at-spi2-atk@2.38.0"
+    },
+    "freedesktop.org/at-spi2-core/libatspi@2.38.0": {
+      "name": "freedesktop.org/at-spi2-core/libatspi",
+      "version": "2.38.0",
+      "resolved": "registry:freedesktop.org/at-spi2-core/libatspi@2.38.0"
+    },
+    "freedesktop.org/dbus@1.16.2.1": {
+      "name": "freedesktop.org/dbus",
+      "version": "1.16.2.1",
+      "resolved": "registry:freedesktop.org/dbus@1.16.2.1"
+    },
+    "freedesktop.org/fontconfig@2.17.1": {
+      "name": "freedesktop.org/fontconfig",
+      "version": "2.17.1",
+      "resolved": "registry:freedesktop.org/fontconfig@2.17.1"
+    },
+    "freedesktop.org/icon-theme@0.18.0": {
+      "name": "freedesktop.org/icon-theme",
+      "version": "0.18.0",
+      "resolved": "registry:freedesktop.org/icon-theme@0.18.0"
+    },
+    "freedesktop.org/mesa-glu@9.0.3": {
+      "name": "freedesktop.org/mesa-glu",
+      "version": "9.0.3",
+      "resolved": "registry:freedesktop.org/mesa-glu@9.0.3"
+    },
+    "freedesktop.org/p11-kit@0.26.2": {
+      "name": "freedesktop.org/p11-kit",
+      "version": "0.26.2",
+      "resolved": "registry:freedesktop.org/p11-kit@0.26.2"
+    },
+    "freedesktop.org/shared-mime-info@2.4.0.1": {
+      "name": "freedesktop.org/shared-mime-info",
+      "version": "2.4.0.1",
+      "resolved": "registry:freedesktop.org/shared-mime-info@2.4.0.1"
+    },
+    "freedesktop.org/vdpau@1.5.0": {
+      "name": "freedesktop.org/vdpau",
+      "version": "1.5.0",
+      "resolved": "registry:freedesktop.org/vdpau@1.5.0"
+    },
+    "freeglut.sourceforge.io@3.8.0": {
+      "name": "freeglut.sourceforge.io",
+      "version": "3.8.0",
+      "resolved": "registry:freeglut.sourceforge.io@3.8.0"
+    },
+    "freetype.org@2.14.3": {
+      "name": "freetype.org",
+      "version": "2.14.3",
+      "resolved": "registry:freetype.org@2.14.3"
+    },
+    "giflib.sourceforge.io@5.2.2.1": {
+      "name": "giflib.sourceforge.io",
+      "version": "5.2.2.1",
+      "resolved": "registry:giflib.sourceforge.io@5.2.2.1"
+    },
+    "github.com/anholt/libepoxy@1.5.10": {
+      "name": "github.com/anholt/libepoxy",
+      "version": "1.5.10",
+      "resolved": "registry:github.com/anholt/libepoxy@1.5.10"
+    },
+    "github.com/besser82/libxcrypt@4.5.2": {
+      "name": "github.com/besser82/libxcrypt",
+      "version": "4.5.2",
+      "resolved": "registry:github.com/besser82/libxcrypt@4.5.2"
+    },
+    "github.com/google/brotli@1.2.0.1": {
+      "name": "github.com/google/brotli",
+      "version": "1.2.0.1",
+      "resolved": "registry:github.com/google/brotli@1.2.0.1"
+    },
+    "github.com/lm-sensors/lm-sensors@3.6.0.1": {
+      "name": "github.com/lm-sensors/lm-sensors",
+      "version": "3.6.0.1",
+      "resolved": "registry:github.com/lm-sensors/lm-sensors@3.6.0.1"
+    },
+    "gnome.org/atk@2.38.0": {
+      "name": "gnome.org/atk",
+      "version": "2.38.0",
+      "resolved": "registry:gnome.org/atk@2.38.0"
+    },
+    "gnome.org/gdk-pixbuf@2.44.5.1": {
+      "name": "gnome.org/gdk-pixbuf",
+      "version": "2.44.5.1",
+      "resolved": "registry:gnome.org/gdk-pixbuf@2.44.5.1"
+    },
+    "gnome.org/glib-networking@2.80.1": {
+      "name": "gnome.org/glib-networking",
+      "version": "2.80.1",
+      "resolved": "registry:gnome.org/glib-networking@2.80.1"
+    },
+    "gnome.org/glib@2.88.0": {
+      "name": "gnome.org/glib",
+      "version": "2.88.0",
+      "resolved": "registry:gnome.org/glib@2.88.0"
+    },
+    "gnome.org/gsettings-desktop-schemas@50.0.0": {
+      "name": "gnome.org/gsettings-desktop-schemas",
+      "version": "50.0.0",
+      "resolved": "registry:gnome.org/gsettings-desktop-schemas@50.0.0"
+    },
+    "gnome.org/libsecret@0.21.7.1": {
+      "name": "gnome.org/libsecret",
+      "version": "0.21.7.1",
+      "resolved": "registry:gnome.org/libsecret@0.21.7.1"
+    },
+    "gnome.org/libxml2@2.15.4": {
+      "name": "gnome.org/libxml2",
+      "version": "2.15.4",
+      "resolved": "registry:gnome.org/libxml2@2.15.4"
+    },
+    "gnome.org/libxslt@1.1.45": {
+      "name": "gnome.org/libxslt",
+      "version": "1.1.45",
+      "resolved": "registry:gnome.org/libxslt@1.1.45"
+    },
+    "gnome.org/pango@1.57.1": {
+      "name": "gnome.org/pango",
+      "version": "1.57.1",
+      "resolved": "registry:gnome.org/pango@1.57.1"
+    },
+    "gnu.org/binutils@2.46.0.1": {
+      "name": "gnu.org/binutils",
+      "version": "2.46.0.1",
+      "resolved": "registry:gnu.org/binutils@2.46.0.1"
+    },
+    "gnu.org/fribidi@1.0.16.1": {
+      "name": "gnu.org/fribidi",
+      "version": "1.0.16.1",
+      "resolved": "registry:gnu.org/fribidi@1.0.16.1"
+    },
+    "gnu.org/gcc@15.2.0": {
+      "name": "gnu.org/gcc",
+      "version": "15.2.0",
+      "resolved": "registry:gnu.org/gcc@15.2.0"
+    },
+    "gnu.org/gettext@0.21.1": {
+      "name": "gnu.org/gettext",
+      "version": "0.21.1",
+      "resolved": "registry:gnu.org/gettext@0.21.1"
+    },
+    "gnu.org/gmp@6.3.0.1": {
+      "name": "gnu.org/gmp",
+      "version": "6.3.0.1",
+      "resolved": "registry:gnu.org/gmp@6.3.0.1"
+    },
+    "gnu.org/libidn2@2.3.8.2": {
+      "name": "gnu.org/libidn2",
+      "version": "2.3.8.2",
+      "resolved": "registry:gnu.org/libidn2@2.3.8.2"
+    },
+    "gnu.org/libtasn1@4.21.0.1": {
+      "name": "gnu.org/libtasn1",
+      "version": "4.21.0.1",
+      "resolved": "registry:gnu.org/libtasn1@4.21.0.1"
+    },
+    "gnu.org/libunistring@1.4.2.2": {
+      "name": "gnu.org/libunistring",
+      "version": "1.4.2.2",
+      "resolved": "registry:gnu.org/libunistring@1.4.2.2"
+    },
+    "gnu.org/mpc@1.3.1": {
+      "name": "gnu.org/mpc",
+      "version": "1.3.1",
+      "resolved": "registry:gnu.org/mpc@1.3.1"
+    },
+    "gnu.org/mpfr@4.2.2": {
+      "name": "gnu.org/mpfr",
+      "version": "4.2.2",
+      "resolved": "registry:gnu.org/mpfr@4.2.2"
+    },
+    "gnu.org/nettle@3.10.2": {
+      "name": "gnu.org/nettle",
+      "version": "3.10.2",
+      "resolved": "registry:gnu.org/nettle@3.10.2"
+    },
+    "gnu.org/readline@8.3.0.1": {
+      "name": "gnu.org/readline",
+      "version": "8.3.0.1",
+      "resolved": "registry:gnu.org/readline@8.3.0.1"
+    },
+    "gnupg.org/libgcrypt@1.12.1.1": {
+      "name": "gnupg.org/libgcrypt",
+      "version": "1.12.1.1",
+      "resolved": "registry:gnupg.org/libgcrypt@1.12.1.1"
+    },
+    "gnupg.org/libgpg-error@1.59.0.1": {
+      "name": "gnupg.org/libgpg-error",
+      "version": "1.59.0.1",
+      "resolved": "registry:gnupg.org/libgpg-error@1.59.0.1"
+    },
+    "gnutls.org@3.8.12": {
+      "name": "gnutls.org",
+      "version": "3.8.12",
+      "resolved": "registry:gnutls.org@3.8.12"
+    },
+    "google.com/webp@1.6.0": {
+      "name": "google.com/webp",
+      "version": "1.6.0",
+      "resolved": "registry:google.com/webp@1.6.0"
+    },
+    "google.com/woff2@1.0.2.1": {
+      "name": "google.com/woff2",
+      "version": "1.0.2.1",
+      "resolved": "registry:google.com/woff2@1.0.2.1"
+    },
+    "graphite.sil.org@1.3.15.1": {
+      "name": "graphite.sil.org",
+      "version": "1.3.15.1",
+      "resolved": "registry:graphite.sil.org@1.3.15.1"
+    },
+    "gtk.org/gtk3@3.24.38": {
+      "name": "gtk.org/gtk3",
+      "version": "3.24.38",
+      "resolved": "registry:gtk.org/gtk3@3.24.38"
+    },
+    "harfbuzz.org@15.2.0": {
+      "name": "harfbuzz.org",
+      "version": "15.2.0",
+      "resolved": "registry:harfbuzz.org@15.2.0"
+    },
+    "ijg.org@9.5.0": {
+      "name": "ijg.org",
+      "version": "9.5.0",
+      "resolved": "registry:ijg.org@9.5.0"
+    },
+    "info-zip.org/zip@3.0.0.1": {
+      "name": "info-zip.org/zip",
+      "version": "3.0.0.1",
+      "resolved": "registry:info-zip.org/zip@3.0.0.1"
+    },
+    "intel.com/libva@2.23.0": {
+      "name": "intel.com/libva",
+      "version": "2.23.0",
+      "resolved": "registry:intel.com/libva@2.23.0"
+    },
+    "invisible-island.net/ncurses@6.6.0.1": {
+      "name": "invisible-island.net/ncurses",
+      "version": "6.6.0.1",
+      "resolved": "registry:invisible-island.net/ncurses@6.6.0.1"
+    },
+    "kerberos.org@1.22.3": {
+      "name": "kerberos.org",
+      "version": "1.22.3",
+      "resolved": "registry:kerberos.org@1.22.3"
+    },
+    "kernel.org/linux-headers@6.19.9": {
+      "name": "kernel.org/linux-headers",
+      "version": "6.19.9",
+      "resolved": "registry:kernel.org/linux-headers@6.19.9"
+    },
+    "khronos.org/glslang@16.2.0.1": {
+      "name": "khronos.org/glslang",
+      "version": "16.2.0.1",
+      "resolved": "registry:khronos.org/glslang@16.2.0.1"
+    },
+    "libexpat.github.io@2.10.0.1": {
+      "name": "libexpat.github.io",
+      "version": "2.10.0.1",
+      "resolved": "registry:libexpat.github.io@2.10.0.1"
+    },
+    "libjpeg-turbo.org@3.2.1": {
+      "name": "libjpeg-turbo.org",
+      "version": "3.2.1",
+      "resolved": "registry:libjpeg-turbo.org@3.2.1"
+    },
+    "libpng.org@1.6.59": {
+      "name": "libpng.org",
+      "version": "1.6.59",
+      "resolved": "registry:libpng.org@1.6.59"
+    },
+    "libsoup.org@3.6.6": {
+      "name": "libsoup.org",
+      "version": "3.6.6",
+      "resolved": "registry:libsoup.org@3.6.6"
+    },
+    "littlecms.com@2.20": {
+      "name": "littlecms.com",
+      "version": "2.20",
+      "resolved": "registry:littlecms.com@2.20"
+    },
+    "llvm.org@22.1.8": {
+      "name": "llvm.org",
+      "version": "22.1.8",
+      "resolved": "registry:llvm.org@22.1.8"
+    },
+    "lz4.org@1.11.1": {
+      "name": "lz4.org",
+      "version": "1.11.1",
+      "resolved": "registry:lz4.org@1.11.1"
+    },
+    "mesa3d.org@26.0.3": {
+      "name": "mesa3d.org",
+      "version": "26.0.3",
+      "resolved": "registry:mesa3d.org@26.0.3"
+    },
+    "nghttp2.org@1.71.0": {
+      "name": "nghttp2.org",
+      "version": "1.71.0",
+      "resolved": "registry:nghttp2.org@1.71.0"
+    },
+    "oberhumer.com/lzo@2.10.0": {
+      "name": "oberhumer.com/lzo",
+      "version": "2.10.0",
+      "resolved": "registry:oberhumer.com/lzo@2.10.0"
+    },
+    "openjpeg.org@2.5.4.1": {
+      "name": "openjpeg.org",
+      "version": "2.5.4.1",
+      "resolved": "registry:openjpeg.org@2.5.4.1"
+    },
+    "openprinting.github.io/cups@2.4.16.1": {
+      "name": "openprinting.github.io/cups",
+      "version": "2.4.16.1",
+      "resolved": "registry:openprinting.github.io/cups@2.4.16.1"
+    },
+    "openssl.org@1.1.1w": {
+      "name": "openssl.org",
+      "version": "1.1.1w",
+      "resolved": "registry:openssl.org@1.1.1w"
+    },
+    "pcre.org/v2@10.49": {
+      "name": "pcre.org/v2",
+      "version": "10.49",
+      "resolved": "registry:pcre.org/v2@10.49"
+    },
+    "pcre.org@8.45.0.1": {
+      "name": "pcre.org",
+      "version": "8.45.0.1",
+      "resolved": "registry:pcre.org@8.45.0.1"
+    },
+    "pixman.org@0.40.0": {
+      "name": "pixman.org",
+      "version": "0.40.0",
+      "resolved": "registry:pixman.org@0.40.0"
+    },
+    "python.org@3.15.3": {
+      "name": "python.org",
+      "version": "3.15.3",
+      "resolved": "registry:python.org@3.15.3"
+    },
+    "rockdaboot.github.io/libpsl@0.21.5.1": {
+      "name": "rockdaboot.github.io/libpsl",
+      "version": "0.21.5.1",
+      "resolved": "registry:rockdaboot.github.io/libpsl@0.21.5.1"
+    },
+    "simplesystems.org/libtiff@4.7.1": {
+      "name": "simplesystems.org/libtiff",
+      "version": "4.7.1",
+      "resolved": "registry:simplesystems.org/libtiff@4.7.1"
+    },
+    "sourceware.org/bzip2@1.0.8": {
+      "name": "sourceware.org/bzip2",
+      "version": "1.0.8",
+      "resolved": "registry:sourceware.org/bzip2@1.0.8"
+    },
+    "sourceware.org/libffi@3.8.3": {
+      "name": "sourceware.org/libffi",
+      "version": "3.8.3",
+      "resolved": "registry:sourceware.org/libffi@3.8.3"
+    },
+    "sqlite.org@3.55.0": {
+      "name": "sqlite.org",
+      "version": "3.55.0",
+      "resolved": "registry:sqlite.org@3.55.0"
+    },
+    "tcl-lang.org@8.6.17": {
+      "name": "tcl-lang.org",
+      "version": "8.6.17",
+      "resolved": "registry:tcl-lang.org@8.6.17"
+    },
+    "tukaani.org/xz@5.8.2.1": {
+      "name": "tukaani.org/xz",
+      "version": "5.8.2.1",
+      "resolved": "registry:tukaani.org/xz@5.8.2.1"
+    },
+    "unbound.net@1.26.1": {
+      "name": "unbound.net",
+      "version": "1.26.1",
+      "resolved": "registry:unbound.net@1.26.1"
+    },
+    "unicode.org@78.3.0": {
+      "name": "unicode.org",
+      "version": "78.3.0",
+      "resolved": "registry:unicode.org@78.3.0"
+    },
+    "wayland.freedesktop.org/protocols@1.47.0": {
+      "name": "wayland.freedesktop.org/protocols",
+      "version": "1.47.0",
+      "resolved": "registry:wayland.freedesktop.org/protocols@1.47.0"
+    },
+    "wayland.freedesktop.org@1.25.0.1": {
+      "name": "wayland.freedesktop.org",
+      "version": "1.25.0.1",
+      "resolved": "registry:wayland.freedesktop.org@1.25.0.1"
+    },
+    "webkitgtk.org@2.54.3": {
+      "name": "webkitgtk.org",
+      "version": "2.54.3",
+      "resolved": "registry:webkitgtk.org@2.54.3"
+    },
+    "x.org/exts@1.3.7": {
+      "name": "x.org/exts",
+      "version": "1.3.7",
+      "resolved": "registry:x.org/exts@1.3.7"
+    },
+    "x.org/pciaccess@0.17.0": {
+      "name": "x.org/pciaccess",
+      "version": "0.17.0",
+      "resolved": "registry:x.org/pciaccess@0.17.0"
+    },
+    "x.org/protocol@2025.1.0": {
+      "name": "x.org/protocol",
+      "version": "2025.1.0",
+      "resolved": "registry:x.org/protocol@2025.1.0"
+    },
+    "x.org/util-macros@1.20.2": {
+      "name": "x.org/util-macros",
+      "version": "1.20.2",
+      "resolved": "registry:x.org/util-macros@1.20.2"
+    },
+    "x.org/x11@1.8.13": {
+      "name": "x.org/x11",
+      "version": "1.8.13",
+      "resolved": "registry:x.org/x11@1.8.13"
+    },
+    "x.org/xau@1.0.12": {
+      "name": "x.org/xau",
+      "version": "1.0.12",
+      "resolved": "registry:x.org/xau@1.0.12"
+    },
+    "x.org/xcb@1.17.0": {
+      "name": "x.org/xcb",
+      "version": "1.17.0",
+      "resolved": "registry:x.org/xcb@1.17.0"
+    },
+    "x.org/xdamage@1.1.7": {
+      "name": "x.org/xdamage",
+      "version": "1.1.7",
+      "resolved": "registry:x.org/xdamage@1.1.7"
+    },
+    "x.org/xdmcp@1.1.5": {
+      "name": "x.org/xdmcp",
+      "version": "1.1.5",
+      "resolved": "registry:x.org/xdmcp@1.1.5"
+    },
+    "x.org/xfixes@6.0.2": {
+      "name": "x.org/xfixes",
+      "version": "6.0.2",
+      "resolved": "registry:x.org/xfixes@6.0.2"
+    },
+    "x.org/xft@2.3.9": {
+      "name": "x.org/xft",
+      "version": "2.3.9",
+      "resolved": "registry:x.org/xft@2.3.9"
+    },
+    "x.org/xi@1.8.2": {
+      "name": "x.org/xi",
+      "version": "1.8.2",
+      "resolved": "registry:x.org/xi@1.8.2"
+    },
+    "x.org/xinerama@1.1.6": {
+      "name": "x.org/xinerama",
+      "version": "1.1.6",
+      "resolved": "registry:x.org/xinerama@1.1.6"
+    },
+    "x.org/xinput@1.6.4.1": {
+      "name": "x.org/xinput",
+      "version": "1.6.4.1",
+      "resolved": "registry:x.org/xinput@1.6.4.1"
+    },
+    "x.org/xrandr@1.5.5": {
+      "name": "x.org/xrandr",
+      "version": "1.5.5",
+      "resolved": "registry:x.org/xrandr@1.5.5"
+    },
+    "x.org/xrender@0.9.12": {
+      "name": "x.org/xrender",
+      "version": "0.9.12",
+      "resolved": "registry:x.org/xrender@0.9.12"
+    },
+    "x.org/xshmfence@1.3.3": {
+      "name": "x.org/xshmfence",
+      "version": "1.3.3",
+      "resolved": "registry:x.org/xshmfence@1.3.3"
+    },
+    "x.org/xtst@1.2.5": {
+      "name": "x.org/xtst",
+      "version": "1.2.5",
+      "resolved": "registry:x.org/xtst@1.2.5"
+    },
+    "x.org/xv@1.0.13": {
+      "name": "x.org/xv",
+      "version": "1.0.13",
+      "resolved": "registry:x.org/xv@1.0.13"
+    },
+    "x.org/xxf86vm@1.1.7": {
+      "name": "x.org/xxf86vm",
+      "version": "1.1.7",
+      "resolved": "registry:x.org/xxf86vm@1.1.7"
+    },
+    "xkbcommon.org@1.13.3": {
+      "name": "xkbcommon.org",
+      "version": "1.13.3",
+      "resolved": "registry:xkbcommon.org@1.13.3"
+    },
+    "zlib.net@1.4": {
+      "name": "zlib.net",
+      "version": "1.4",
+      "resolved": "registry:zlib.net@1.4"
     }
   }
 }

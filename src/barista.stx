@@ -2,7 +2,8 @@
   Barista's popup window.
 
   The server renders the shell and seeds the panel's initial state; from there
-  every value is a signal, refreshed once a second so the countdown ticks.
+  every value is a signal, refreshed once a second so the countdown ticks while
+  tray icon animation runs natively on Craft's main run loop.
 --}}
 
 <style>
@@ -61,22 +62,94 @@
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    padding: 34px 18px 16px;
+    padding: 32px 18px 16px;
   }
 
   /* Header */
 
   .header {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    padding-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-cup {
+    width: 20px;
+    height: 20px;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    transition: color 0.16s ease;
+  }
+
+  .brand-cup.awake {
+    color: var(--accent);
+  }
+
+  .brand-cup .steam {
+    opacity: 0;
+    transform-origin: center bottom;
+    transition: opacity 0.2s ease;
+  }
+
+  .brand-cup.awake .steam {
+    opacity: 1;
+  }
+
+  .brand-cup.awake.animated .steam-1 {
+    animation: steamRise 1.6s ease-in-out infinite;
+  }
+
+  .brand-cup.awake.animated .steam-2 {
+    animation: steamRise 1.6s ease-in-out 0.53s infinite;
+  }
+
+  .brand-cup.awake.animated .steam-3 {
+    animation: steamRise 1.6s ease-in-out 1.06s infinite;
+  }
+
+  @keyframes steamRise {
+    0%, 100% {
+      transform: translateY(0.8px) translateX(0);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translateY(-1.4px) translateX(0.6px);
+      opacity: 1;
+    }
   }
 
   .header h1 {
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .battery-pill {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-dim);
+    padding: 2px 6px;
+    border: 1px solid var(--hairline);
+    border-radius: 5px;
+  }
+
+  .battery-pill.low {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-wash);
   }
 
   .version {
@@ -88,7 +161,7 @@
   /* Status */
 
   .status {
-    padding: 8px 0 20px;
+    padding: 6px 0 18px;
   }
 
   .status-line {
@@ -108,6 +181,7 @@
     height: 6px;
     border-radius: 50%;
     background: currentColor;
+    flex-shrink: 0;
   }
 
   .status-line.awake .status-dot {
@@ -133,10 +207,71 @@
     color: var(--text-dim);
   }
 
+  .progress-track {
+    margin-top: 10px;
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--hairline);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.4s linear;
+  }
+
+  .countdown-meta {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .countdown-note {
-    margin-top: 6px;
     font-size: 11px;
     color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .extend-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .extend-chip {
+    padding: 2px 7px;
+    border: 1px solid var(--hairline);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+    -webkit-app-region: no-drag;
+  }
+
+  .extend-chip:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-wash);
+  }
+
+  .pause-notice {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent-wash);
+    color: var(--accent);
+    font-size: 11px;
+    line-height: 1.35;
   }
 
   /* Primary action */
@@ -181,9 +316,9 @@
   /* Groups, separated by hairline rather than boxed in cards */
 
   .group {
-    margin-top: 22px;
+    margin-top: 20px;
     border-top: 1px solid var(--hairline);
-    padding-top: 14px;
+    padding-top: 13px;
   }
 
   .group-title {
@@ -192,15 +327,22 @@
     text-transform: uppercase;
     letter-spacing: 0.07em;
     color: var(--text-faint);
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
 
-  /* Durations */
+  /* Durations & threshold chips */
 
   .durations {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 5px;
+  }
+
+  .thresholds {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 2px 0 10px;
   }
 
   .chip {
@@ -215,6 +357,11 @@
     cursor: pointer;
     transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease, transform 0.06s ease;
     -webkit-app-region: no-drag;
+  }
+
+  .chip.compact {
+    padding: 5px 4px;
+    font-size: 11px;
   }
 
   .chip:hover {
@@ -239,7 +386,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 9px 0;
+    padding: 8px 0;
   }
 
   .row + .row {
@@ -356,32 +503,64 @@
   .footer a:hover {
     color: var(--text);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-cup.awake.animated .steam-1,
+    .brand-cup.awake.animated .steam-2,
+    .brand-cup.awake.animated .steam-3,
+    .status-line.awake .status-dot {
+      animation: none;
+    }
+  }
 </style>
 
 <div class="app" x-ref="root" data-initial-state="{{ initialState }}">
   <div class="header">
-    <h1>Barista</h1>
-    <span class="version">{{ version }}</span>
+    <div class="brand">
+      <svg class="brand-cup" :class="{ awake: caffeinated, animated: animateSteam }" viewBox="0 0 32 32" aria-hidden="true">
+        <path class="steam steam-1" d="M10.5 9.5 C13 7.5 8 5.5 10.5 2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <path class="steam steam-2" d="M15.5 9.5 C18 7.5 13 5.5 15.5 2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <path class="steam steam-3" d="M20.5 9.5 C23 7.5 18 5.5 20.5 2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M6 13 L6 23 C6 25.8 8.2 28 11 28 L19 28 C21.8 28 24 25.8 24 23 L24 13 Z" :fill="caffeinated ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M24 15.5 C29 15.5 29 22.5 24 22.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+      <h1>Barista</h1>
+    </div>
+    <div class="header-meta">
+      <span class="battery-pill" x-show="hasBattery" :class="{ low: batteryIsLow }" x-text="batteryLabel"></span>
+      <span class="version">{{ version }}</span>
+    </div>
   </div>
 
   <div class="status">
     @if(caffeinated)
       <div class="status-line awake">
         <span class="status-dot"></span>
-        <span>Keeping your Mac awake</span>
+        <span x-text="statusHeading"></span>
       </div>
       <div class="countdown" x-text="remainingTime"></div>
-      <div class="countdown-note" x-text="durationLabel"></div>
+      <div class="progress-track" x-show="isTimed">
+        <div class="progress-fill" :style="{ width: progressPercent }"></div>
+      </div>
+      <div class="countdown-meta">
+        <div class="countdown-note" x-text="sessionSubtitle"></div>
+        <div class="extend-group" x-show="isTimed">
+          <button type="button" class="extend-chip" @click="extendBy(15)">+15m</button>
+          <button type="button" class="extend-chip" @click="extendBy(60)">+1h</button>
+        </div>
+      </div>
     @else
       <div class="status-line">
         <span class="status-dot"></span>
         <span>Your Mac can sleep</span>
       </div>
       <div class="countdown idle">Ready to brew</div>
+      <div class="pause-notice" x-show="pauseReason" x-text="pauseReason"></div>
     @endif
   </div>
 
   <button
+    type="button"
     class="action"
     :class="{ stop: caffeinated, start: !caffeinated }"
     x-text="caffeinated ? 'Turn Off' : 'Keep Awake'"
@@ -395,6 +574,7 @@
     <div class="durations">
       @foreach(durations as duration)
         <button
+          type="button"
           class="chip"
           :class="{ selected: durationMinutes === {{ duration.minutes }} }"
           :aria-pressed="durationMinutes === {{ duration.minutes }}"
@@ -417,8 +597,8 @@
     <div x-show="menuBarGrouping">
       <p class="hint" x-text="menuBarHint"></p>
       <div class="row">
-        <button class="mini" x-show="menuBarUsable" :aria-busy="menuBarBusy" @click="toggleMenuBar()" x-text="menuBarBusy ? 'Cancel' : menuBarCollapsed ? 'Reveal icons' : 'Hide group'"></button>
-        <button class="mini" x-show="menuBarUsable" @click="arrangeMenuBar()">Arrange…</button>
+        <button type="button" class="mini" x-show="menuBarUsable" :aria-busy="menuBarBusy" @click="toggleMenuBar()" x-text="menuBarBusy ? 'Cancel' : menuBarCollapsed ? 'Reveal icons' : 'Hide group'"></button>
+        <button type="button" class="mini" x-show="menuBarUsable" @click="arrangeMenuBar()">Arrange…</button>
         <span class="row-value">⌘⇧B</span>
       </div>
       <p class="hint">Icons to the left of &gt; hide together. Icons on the right stay visible. Click &lt; to reveal your group.</p>
@@ -426,6 +606,66 @@
   </div>
 
   @endif
+  <div class="group">
+    <div class="group-title">Display &amp; icon</div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">Animate steam</div>
+        <div class="row-note">Gently animate the steaming cup while awake</div>
+      </div>
+      <button type="button" class="switch" role="switch" :aria-checked="animateSteam" :class="{ on: animateSteam }" @click="savePreference('animateSteam', !animateSteam)" aria-label="Animate steam"></button>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">Show timer in menu bar</div>
+        <div class="row-note">Display remaining time beside the cup</div>
+      </div>
+      <button type="button" class="switch" role="switch" :aria-checked="showMenuBarTimer" :class="{ on: showMenuBarTimer }" @click="savePreference('showMenuBarTimer', !showMenuBarTimer)" aria-label="Show timer in menu bar"></button>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">Allow display to sleep</div>
+        <div class="row-note">Keep background tasks running while the screen dims</div>
+      </div>
+      <button type="button" class="switch" role="switch" :aria-checked="allowDisplaySleep" :class="{ on: allowDisplaySleep }" @click="savePreference('allowDisplaySleep', !allowDisplaySleep)" aria-label="Allow display to sleep"></button>
+    </div>
+  </div>
+
+  <div class="group" x-show="hasBattery">
+    <div class="group-title">Battery protection</div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">Pause on low battery</div>
+        <div class="row-note">Let your Mac sleep below the chosen level on battery</div>
+      </div>
+      <button type="button" class="switch" role="switch" :aria-checked="pauseOnLowBattery" :class="{ on: pauseOnLowBattery }" @click="savePreference('pauseOnLowBattery', !pauseOnLowBattery)" aria-label="Pause on low battery"></button>
+    </div>
+
+    <div class="thresholds" x-show="pauseOnLowBattery">
+      @foreach(batteryThresholds as threshold)
+        <button
+          type="button"
+          class="chip compact"
+          :class="{ selected: lowBatteryThreshold === {{ threshold }} }"
+          :aria-pressed="lowBatteryThreshold === {{ threshold }}"
+          @click="savePreference('lowBatteryThreshold', {{ threshold }})"
+        >{{ threshold }}%</button>
+      @endforeach
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">Pause when unplugged</div>
+        <div class="row-note">Stop keeping awake as soon as power is disconnected</div>
+      </div>
+      <button type="button" class="switch" role="switch" :aria-checked="pauseOnUnplug" :class="{ on: pauseOnUnplug }" @click="savePreference('pauseOnUnplug', !pauseOnUnplug)" aria-label="Pause when unplugged"></button>
+    </div>
+  </div>
+
   <div class="group">
     <div class="group-title">Behaviour</div>
 
@@ -444,7 +684,7 @@
 
     <div class="row">
       <span class="row-label">Keep awake shortcut</span>
-      <span class="row-value">Cmd+Shift+C</span>
+      <span class="row-value">⌘⇧C</span>
     </div>
   </div>
 
@@ -460,11 +700,11 @@
         <div class="row-label">Version {{ version }}</div>
         <div class="row-note" x-text="updateMessage || 'Barista updates itself from GitHub releases'"></div>
       </div>
-      <button class="mini" :disabled="updateBusy" @click="checkForUpdates()">Check</button>
+      <button type="button" class="mini" :disabled="updateBusy" @click="checkForUpdates()">Check</button>
     </div>
     <div class="row" :if="updateAvailable">
       <span class="row-label">Ready to install</span>
-      <button class="mini primary" :disabled="updateBusy" @click="installUpdate()">Install and restart</button>
+      <button type="button" class="mini primary" :disabled="updateBusy" @click="installUpdate()">Install and restart</button>
     </div>
     @endif
   </div>
@@ -474,21 +714,36 @@
   </div>
 </div>
 <script client lang="ts">
-  import type { BaristaPreferences } from './preferences'
+  import type { HostBatterySnapshot } from '@stacksjs/stx/desktop'
   import type { CaffeinateSnapshot } from './caffeinate'
   import type { MenuBarState } from './menu-bar'
+  import type { BaristaPreferences } from './preferences'
   import { menuBarMessage } from './menu-bar'
 
-  type BaristaState = BaristaPreferences & Omit<CaffeinateSnapshot, 'endsAt'> & {
+  type BaristaState = BaristaPreferences & Omit<CaffeinateSnapshot, 'startedAt' | 'endsAt'> & {
+    startedAt: string | null
     endsAt: string | null
+    pauseReason: string | null
+    battery: HostBatterySnapshot
     nativeReady: boolean
     menuBarInitialized: boolean
     menuBar: MenuBarState
     shortcutRegistered: boolean
+    trayAnimating: boolean
+    trayFrameCount: number
     appStore: boolean
   }
-  const bridge = useNativeDesktop()
 
+  interface TrayPayload {
+    icon: string
+    iconFrames: string[] | null
+    iconIntervalMs: number
+    title: string
+    tooltip: string
+    menu: unknown[]
+  }
+
+  const bridge = useNativeDesktop()
   const root = useRef<HTMLElement>('root')
 
   /** Server state, refreshed from /api/status. Seeded so the panel never paints a wrong value. */
@@ -498,21 +753,59 @@
   const remainingTime = derived(() => status().remainingFormatted || '0:00')
   const durationLabel = derived(() => status().durationFormatted || 'Off')
   const durationMinutes = derived(() => status().caffeinateDurationMinutes ?? -1)
+  const isTimed = derived(() => status().active === true && (status().durationMinutes ?? -1) > 0)
+  const progressPercent = derived(() => `${Math.round((status().progress ?? 0) * 100)}%`)
   const caffeinateOnStartup = derived(() => status().caffeinateOnStartup === true)
   const autoLaunch = derived(() => status().autoLaunch === true)
+  const animateSteam = derived(() => status().animateSteam !== false)
+  const showMenuBarTimer = derived(() => status().showMenuBarTimer === true)
+  const allowDisplaySleep = derived(() => status().allowDisplaySleep === true)
+  const pauseOnLowBattery = derived(() => status().pauseOnLowBattery !== false)
+  const lowBatteryThreshold = derived(() => status().lowBatteryThreshold ?? 20)
+  const pauseOnUnplug = derived(() => status().pauseOnUnplug === true)
+  const pauseReason = derived(() => status().pauseReason || '')
   const menuBarGrouping = derived(() => status().menuBarGrouping === true)
   const menuBarCollapsed = derived(() => status().menuBar?.collapsed === true)
   const menuBarBusy = derived(() => status().menuBar?.busy === true)
   const menuBarUsable = derived(() => status().menuBar?.initialized === true)
   const menuBarHint = derived(() => menuBarMessage(status().menuBar || { initialized: false, collapsed: false }))
 
+  const hasBattery = derived(() => status().battery?.hasBattery === true)
+  const batteryIsLow = derived(() => {
+    const b = status().battery
+    return Boolean(b?.hasBattery && !b.pluggedIn && b.level !== null && b.level <= lowBatteryThreshold())
+  })
+  const batteryLabel = derived(() => {
+    const b = status().battery
+    if (!b?.hasBattery || b.level === null) return ''
+    return b.charging ? `⚡ ${b.level}%` : b.pluggedIn ? `${b.level}% · AC` : `${b.level}%`
+  })
+  const statusHeading = derived(() =>
+    allowDisplaySleep() ? 'Keeping awake · display can sleep' : 'Keeping your Mac awake',
+  )
+  const sessionSubtitle = derived(() => {
+    const s = status()
+    if (!s.active) return 'Off'
+    if (s.endsAt) {
+      const ends = new Date(s.endsAt)
+      if (!Number.isNaN(ends.getTime())) {
+        const clock = ends.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+        return `Until ${clock} · ${durationLabel()}`
+      }
+      return durationLabel()
+    }
+    return s.elapsedFormatted ? `Indefinitely · awake ${s.elapsedFormatted}` : 'Indefinitely'
+  })
+
   const errorMessage = state('')
 
   async function refresh() {
     status.set(await fetch('/api/status').then(response => response.json()))
+    if (appliedGrouping !== undefined && appliedGrouping !== menuBarGrouping())
+      await syncMenuBar()
   }
 
-  async function post(path: string, body?: unknown) {
+  async function post(path: string, body?: unknown, options: { syncTray?: boolean } = {}) {
     const response = await fetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -525,7 +818,8 @@
     }
     errorMessage.set('')
     status.set({ ...status(), ...result })
-    await syncTray()
+    if (options.syncTray !== false)
+      await syncTray()
   }
 
   // ===== Caffeinate =====
@@ -538,11 +832,17 @@
     await post('/api/caffeinate/duration', { minutes })
   }
 
+  async function extendBy(minutes: number) {
+    await post('/api/caffeinate/extend', { minutes })
+  }
+
   // ===== Menu bar =====
 
   let appliedGrouping: boolean | undefined
+  let lastTrayAnimating = false
+  let lastTrayFrameCount = 0
 
-  async function syncMenuBar() {
+  async function syncMenuBar(options: { syncTray?: boolean } = {}) {
     const menubar = bridge()?.menubar
     if (!menubar) return
     const enabled = menuBarGrouping()
@@ -552,14 +852,16 @@
       else await menubar.destroy()
     }
     const menuBar = await menubar.getState()
-    // A server refresh can still contain the pre-registration snapshot while
-    // the bridge starts. Query native ownership instead of echoing that stale
-    // snapshot back and permanently replacing the successful registration.
     const shortcuts = bridge()?.shortcuts
     if (!shortcuts) return
     const registered = await shortcuts.isRegistered('barista.caffeinate')
       && (status().appStore === true || await shortcuts.isRegistered('barista.menubar'))
-    await post('/api/native/state', { menuBar, shortcutRegistered: registered })
+    await post('/api/native/state', {
+      menuBar,
+      shortcutRegistered: registered,
+      trayAnimating: lastTrayAnimating,
+      trayFrameCount: lastTrayFrameCount,
+    }, options)
   }
 
   async function setGrouping() {
@@ -609,38 +911,74 @@
   // ===== Tray =====
 
   /**
-   * Push the icon, tooltip and menu the server describes.
+   * Push only the tray fields that actually changed.
    *
-   * Barista shows a cup and no label, like the other caffeinate apps, so the
-   * title is cleared once and the icon carries the state. Only changes are sent —
-   * this runs every second and macOS need not redraw an identical menu bar.
+   * Diffing icon, title, tooltip and menu separately prevents restarting the
+   * native steam animation or rebuilding NSMenu on every countdown tick.
    */
-  let lastTray = ''
+  let lastIconKey = ''
+  let lastTrayTitle: string | null = null
+  let lastTrayTooltip: string | null = null
+  let lastTrayMenu = ''
 
   async function syncTray() {
     const tray = bridge()?.tray
     if (!tray) return
 
-    const next = await fetch('/api/tray').then(response => response.json())
-    const fingerprint = JSON.stringify(next)
-    if (fingerprint === lastTray) return
+    const next = await fetch('/api/tray').then(response => response.json()) as TrayPayload
+    const iconKey = next.iconFrames && next.iconFrames.length > 1
+      ? `anim:${next.iconIntervalMs}:${next.iconFrames.length}:${next.iconFrames[0]}`
+      : `static:${next.icon}`
 
-    // The native template image is the whole item; macOS supplies its tint.
-    await tray.setIcon(next.icon)
-    await tray.setTitle('')
-    await tray.setTooltip(next.tooltip)
-    await tray.setMenu(next.menu)
-    lastTray = fingerprint
+    let iconChanged = false
+    if (iconKey !== lastIconKey) {
+      iconChanged = true
+      if (next.iconFrames && next.iconFrames.length > 1 && typeof tray.setIconAnimation === 'function')
+        await tray.setIconAnimation(next.iconFrames, next.iconIntervalMs, { respectReduceMotion: true })
+      else
+        await tray.setIcon(next.icon)
+      lastIconKey = iconKey
+    }
+
+    if (next.title !== lastTrayTitle) {
+      await tray.setTitle(next.title)
+      lastTrayTitle = next.title
+    }
+
+    if (next.tooltip !== lastTrayTooltip) {
+      await tray.setTooltip(next.tooltip)
+      lastTrayTooltip = next.tooltip
+    }
+
+    const menuJson = JSON.stringify(next.menu)
+    if (menuJson !== lastTrayMenu) {
+      await tray.setMenu(next.menu as Parameters<typeof tray.setMenu>[0])
+      lastTrayMenu = menuJson
+    }
+
+    if (iconChanged && typeof tray.getState === 'function') {
+      const trayState = await tray.getState().catch(() => null)
+      if (trayState) {
+        const nextAnim = Boolean(trayState.animating)
+        const nextCount = typeof trayState.frameCount === 'number' ? trayState.frameCount : 0
+        if (nextAnim !== lastTrayAnimating || nextCount !== lastTrayFrameCount) {
+          lastTrayAnimating = nextAnim
+          lastTrayFrameCount = nextCount
+          await syncMenuBar({ syncTray: false })
+        }
+      }
+    }
   }
 
   const TRAY_ACTIONS: Record<string, () => unknown | Promise<unknown>> = {
     toggleCaffeinate,
     toggleMenuBar,
     arrangeMenuBar,
+    toggleDisplaySleep: () => savePreference('allowDisplaySleep', !allowDisplaySleep()),
     disableCaffeinate: () => post('/api/caffeinate/disable'),
     preferences: () => bridge()?.window?.show(),
     about: () => bridge()?.window?.show(),
-    checkForUpdates: checkForUpdates,
+    checkForUpdates,
     quit: () => bridge()?.app?.quit(),
   }
 
@@ -649,9 +987,12 @@
       await setDuration(Number.parseInt(action.slice('duration:'.length), 10))
       return
     }
+    if (action.startsWith('extend:')) {
+      await extendBy(Number.parseInt(action.slice('extend:'.length), 10))
+      return
+    }
 
     await TRAY_ACTIONS[action]?.()
-    // The menu's labels and checkmarks describe state the action just changed.
     await syncTray()
   }
 
@@ -660,16 +1001,19 @@
   const updateMessage = state('')
   const updateAvailable = state(false)
   const updateBusy = state(false)
+  let updatesSupported: boolean | null = null
 
   async function syncUpdates() {
+    if (status().appStore || updatesSupported === false) return
     const result = await fetch('/api/updates').then(r => r.json())
+    updatesSupported = Boolean(result.supported)
     updateAvailable.set(result.ready)
     updateBusy.set(result.checking || result.installing)
     if (!result.supported) updateMessage.set('Updates apply to the installed app only')
-    else if (result.error) updateMessage.set('Update failed: ' + result.error)
+    else if (result.error) updateMessage.set(`Update failed: ${result.error}`)
     else if (result.installing) updateMessage.set('Installing and restarting…')
-    else if (result.checking) updateMessage.set(result.available ? 'Downloading version ' + result.available + '…' : 'Checking for updates…')
-    else if (result.ready) updateMessage.set('Version ' + result.available + ' is ready to install')
+    else if (result.checking) updateMessage.set(result.available ? `Downloading version ${result.available}…` : 'Checking for updates…')
+    else if (result.ready) updateMessage.set(`Version ${result.available} is ready to install`)
     else if (!result.available) updateMessage.set('Barista is up to date')
   }
 
@@ -682,7 +1026,7 @@
     }
     catch (error) {
       updateBusy.set(false)
-      updateMessage.set('Could not check: ' + (error as Error).message)
+      updateMessage.set(`Could not check: ${(error as Error).message}`)
     }
   }
 
@@ -695,7 +1039,7 @@
     }
     catch (error) {
       updateBusy.set(false)
-      updateMessage.set('Could not install: ' + (error as Error).message)
+      updateMessage.set(`Could not install: ${(error as Error).message}`)
     }
   }
 
@@ -704,7 +1048,7 @@
   // ===== Wiring =====
 
   useEventListener('craft:tray:menuAction', event => runTrayAction((event as CustomEvent<{ action: string }>).detail.action))
-  useEventListener('craft:shortcut', event => {
+  useEventListener('craft:shortcut', (event) => {
     const { id } = (event as CustomEvent<{ id: string }>).detail
     if (id === 'barista.caffeinate') toggleCaffeinate()
     if (id === 'barista.menubar' && menuBarGrouping()) toggleMenuBar()
@@ -720,9 +1064,26 @@
     await toggleCaffeinate()
   })
 
+  // Escape dismisses the preferences window cleanly; Space toggles awake when idle.
+  useEventListener('keydown', (event) => {
+    const e = event as KeyboardEvent
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      bridge()?.window?.hide()
+      return
+    }
+    if (e.key === ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const tag = (e.target as HTMLElement | null)?.tagName
+      if (tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'A') {
+        e.preventDefault()
+        void toggleCaffeinate()
+      }
+    }
+  })
+
   // Craft owns native grouping, click handling and cleanup.
   onMount(loadInitialState)
-  bridge.onReady(async native => {
+  bridge.onReady(async (native) => {
     loadInitialState()
     await syncTray()
     const shortcuts = native.shortcuts
@@ -740,11 +1101,10 @@
     if (!registered) errorMessage.set('A shortcut is already in use by another app')
   })
 
-  // The countdown ticks in the tray as well as the popup, and the menu's labels
-  // follow whatever the state became.
+  // Refresh countdown and battery status every second; native icon animation
+  // and menu-bar events run natively without redundant per-second IPC.
   useInterval(async () => {
     await refresh()
-    await syncMenuBar()
     await syncTray()
   }, 1000)
 </script>

@@ -1,11 +1,21 @@
-import { describe, expect, it } from 'bun:test'
+import { Buffer } from 'node:buffer'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { DURATIONS, isKnownDuration } from '../src/durations'
-import { DURATIONS as ALL_DURATIONS, QUICK_DURATIONS } from '../src/durations'
+import { describe, expect, it } from 'bun:test'
+import { DURATIONS as ALL_DURATIONS, isKnownDuration, QUICK_DURATIONS } from '../src/durations'
 import { menuBarMessage } from '../src/menu-bar'
-import { buildTrayMenu, TRAY_ICONS, trayIcon, trayStatusLabel, trayTooltip } from '../src/tray'
+import {
+  buildTrayMenu,
+  TRAY_BREWING_FRAMES,
+  TRAY_ICONS,
+  trayIcon,
+  trayIconFrames,
+  trayStatusLabel,
+  trayTitle,
+  trayTooltip,
+} from '../src/tray'
+import { BREWING_FRAME_COUNT } from '../src/tray-art'
 import { bundlePath } from '../src/updates'
 
 const asleep = {
@@ -37,6 +47,29 @@ describe('tray icon', () => {
     expect(TRAY_ICONS.awake).toStartWith('data:application/pdf;base64,')
     expect(TRAY_ICONS.awake).not.toBe(TRAY_ICONS.asleep)
   })
+
+  it('generates distinct, valid vector PDF animation frames for rising steam', () => {
+    expect(TRAY_BREWING_FRAMES).toHaveLength(BREWING_FRAME_COUNT)
+    expect(new Set(TRAY_BREWING_FRAMES).size).toBe(BREWING_FRAME_COUNT)
+    for (const frame of TRAY_BREWING_FRAMES) {
+      expect(frame).toStartWith('data:application/pdf;base64,')
+      const raw = Buffer.from(frame.slice('data:application/pdf;base64,'.length), 'base64').toString('utf8')
+      expect(raw).toStartWith('%PDF-1.4\n')
+      expect(raw).toContain('/MediaBox [0 0 32 32]')
+      expect(raw).toContain('6 19 m 6 9 l')
+      expect(raw).toContain('%%EOF')
+    }
+    expect(trayIconFrames({ caffeinated: true, animateSteam: true })).toEqual(TRAY_BREWING_FRAMES)
+    expect(trayIconFrames({ caffeinated: true, animateSteam: false })).toBeNull()
+    expect(trayIconFrames({ caffeinated: false, animateSteam: true })).toBeNull()
+  })
+
+  it('shows compact countdown title only when timer-in-menubar is enabled on timed sessions', () => {
+    expect(trayTitle({ ...awakeForAnHour, showMenuBarTimer: false, remainingCompact: '59m' })).toBe('')
+    expect(trayTitle({ ...awakeForAnHour, showMenuBarTimer: true, remainingCompact: '59m' })).toBe(' 59m')
+    expect(trayTitle({ ...awakeIndefinitely, showMenuBarTimer: true, remainingCompact: '∞' })).toBe('')
+    expect(trayTitle({ ...asleep, showMenuBarTimer: true, remainingCompact: '' })).toBe('')
+  })
 })
 
 describe('tray tooltip and status', () => {
@@ -63,9 +96,16 @@ describe('tray menu', () => {
     expect(first.action).toBeUndefined()
   })
 
-  it('offers Turn Off only while awake', () => {
+  it('offers Turn Off, extend actions, and display sleep toggle appropriately', () => {
     expect(buildTrayMenu(asleep).some(i => i.action === 'disableCaffeinate')).toBe(false)
-    expect(buildTrayMenu(awakeForAnHour).some(i => i.action === 'disableCaffeinate')).toBe(true)
+    expect(buildTrayMenu(asleep).some(i => i.action === 'extend:15')).toBe(false)
+    const timedMenu = buildTrayMenu(awakeForAnHour)
+    expect(timedMenu.some(i => i.action === 'disableCaffeinate')).toBe(true)
+    expect(timedMenu.some(i => i.action === 'extend:15')).toBe(true)
+    expect(timedMenu.some(i => i.action === 'extend:60')).toBe(true)
+    expect(buildTrayMenu(awakeIndefinitely).some(i => i.action === 'extend:15')).toBe(false)
+    const displayToggle = buildTrayMenu({ ...awakeForAnHour, allowDisplaySleep: true }).find(i => i.action === 'toggleDisplaySleep')
+    expect(displayToggle?.checked).toBe(true)
   })
 
   it('puts the common durations one click away, not behind a submenu', () => {

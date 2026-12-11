@@ -41,9 +41,8 @@ const binaryPath = join(OUT_DIR, 'barista')
 // stx resolves Pantry's native provider, which can be embedded in the bundle.
 const bundledCraft = resolveCraftExecutablePath(process.env.CRAFT_BINARY_PATH)
 
-// Positional grouping needs Craft 0.0.390 for stable transitions after native reordering.
-// Store builds retain the public WebKit boundary introduced in 0.0.340.
-const minimumCraftPatch = appStore ? 340 : 390
+// Tray icon animation, full tray menus, and IOKit battery info need Craft 0.0.592.
+const minimumCraftPatch = 592
 const probe = Bun.spawnSync([bundledCraft, '--version'])
 const version = `${probe.stdout}${probe.stderr}`.match(/craft version (\d+)\.(\d+)\.(\d+)/i)
 if (probe.exitCode !== 0 || !version

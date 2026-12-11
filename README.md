@@ -18,8 +18,10 @@ and native macOS power assertions. The packaged app includes its own runtime.
 
 ## Features
 
-- **Keep awake in one click** — Prevent idle sleep with preset durations (5m, 15m, 30m, 1h, 2h, 4h, 8h, indefinite). **Left-click the cup** to brew or stop; the icon fills while your Mac is awake and the remaining time is on hover.
-- **Right-click for everything else** — A native menu with the current status, durations, preferences and updates.
+- **Keep awake in one click** — Prevent idle sleep with preset durations (5m, 15m, 30m, 1h, 2h, 4h, 8h, indefinite) and one-click **+15m / +1h** session extensions. **Left-click the cup** to brew or stop; while awake, the mug fills and its steam gently animates natively in the menu bar.
+- **Display sleep & menu bar timer** — Optionally allow the display to dim and sleep while keeping background tasks awake, and optionally show a compact countdown beside the cup.
+- **Smart battery protection** — On MacBooks, automatically pause keep-awake on low battery (10%, 15%, 20%, 30%) or when unplugged from AC power.
+- **Right-click for everything else** — A native menu with SF Symbol icons, checkmarks, working submenus, shortcuts, quick durations, session extensions, display mode, preferences and updates.
 - **Awake on startup** — Start awake indefinitely by default. The GitHub edition also opens at login by default; the Store edition asks you to enable Open at Login in Preferences.
 - **Global hotkey** — ⌘⇧C toggles keep-awake.
 - **Native icon grouping** — ⌘-drag unwanted icons left of Barista’s arrow, then click it to hide or reveal the group. Click `>` to hide only the icons on its left; click `<` to reveal them. Icons on the right stay visible. ⌘⇧B toggles the group.

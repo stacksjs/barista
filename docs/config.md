@@ -6,6 +6,11 @@ press **⌘⇧C** to start or stop keep-awake.
 | Setting | Behavior |
 | --- | --- |
 | For how long | 5m, 15m, 30m, 1h, 2h, 4h, 8h or ∞. Choosing one starts or replaces the session. |
+| Animate steam | Gently animates the menu bar cup’s rising steam while awake (respects Reduce Motion). |
+| Show timer in menu bar | Shows a compact remaining countdown next to the cup during timed sessions. |
+| Allow display to sleep | Lets the screen dim and sleep while keeping background work awake. |
+| Pause on low battery | Automatically stops keep-awake on battery at 10%, 15%, 20% or 30% (MacBooks). |
+| Pause when unplugged | Automatically stops keep-awake as soon as AC power is disconnected (MacBooks). |
 | Start awake | Starts a session with the saved duration whenever Barista opens. |
 | Open at login | Opens Barista when you sign in. |
 | Hide a group of menu bar icons | Adds one compact group control on supported direct builds. |
