@@ -56,13 +56,14 @@ function diagnostics(): string {
 }
 async function until<T>(read: () => T | Promise<T>, accepts: (value: T) => boolean): Promise<T> {
   const deadline = Date.now() + 30_000
+  let last: T | undefined
   while (Date.now() < deadline) {
-    const value = await read()
-    if (accepts(value)) return value
+    last = await read()
+    if (accepts(last)) return last
     if (child && child.exitCode !== null) throw new Error(`Native Store host exited: ${diagnostics()}`)
     await Bun.sleep(100)
   }
-  throw new Error(`Native Store E2E timed out: ${diagnostics()}`)
+  throw new Error(`Native Store E2E timed out (last=${JSON.stringify(last)}): ${diagnostics()}`)
 }
 async function status(): Promise<Record<string, unknown>> {
   return await fetch(new URL('/api/status', url), { headers: { cookie } }).then(response => response.json())

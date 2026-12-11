@@ -119,6 +119,7 @@ try {
     updateUrl: `https://github.com/${repository}/releases/download/${tag}/update.json`,
     currentVersion: oldManifest.version, appPath: bundle,
     autoDownload: true, autoInstall: false,
+    allowUnsignedUpdates: true,
     downloadDir: join(profile, 'downloads'),
     macos: { teamId, requireNotarized: true },
     relaunch: async () => { await stop(); await start(target.version) },

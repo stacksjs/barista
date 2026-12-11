@@ -1095,8 +1095,10 @@
       const menubar = native.menubar
       if (!menubar) throw new Error('Native menu bar state is unavailable')
       status.set({ ...status(), shortcutRegistered: registered })
-      if (status().appStore && native.autoLaunch)
-        await post('/api/preferences', { autoLaunch: await native.autoLaunch.isEnabled() })
+      if (status().appStore && native.autoLaunch) {
+        const autoLaunchEnabled = await native.autoLaunch.isEnabled().catch(() => false)
+        await post('/api/preferences', { autoLaunch: autoLaunchEnabled }, { syncTray: false })
+      }
       await syncMenuBar({ syncTray: false })
       await syncTray()
       if (!registered) errorMessage.set('A shortcut is already in use by another app')
