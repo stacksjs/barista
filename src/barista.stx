@@ -1084,27 +1084,35 @@
   // Craft owns native grouping, click handling and cleanup.
   onMount(loadInitialState)
   bridge.onReady(async (native) => {
-    loadInitialState()
-    await syncTray()
-    const shortcuts = native.shortcuts
-    if (!shortcuts) throw new Error('Native shortcuts are unavailable')
-    await shortcuts.register('barista.caffeinate', 'Cmd+Shift+C')
-    if (!status().appStore) await shortcuts.register('barista.menubar', 'Cmd+Shift+B')
-    const registered = await shortcuts.isRegistered('barista.caffeinate')
-      && (status().appStore === true || await shortcuts.isRegistered('barista.menubar'))
-    const menubar = native.menubar
-    if (!menubar) throw new Error('Native menu bar state is unavailable')
-    status.set({ ...status(), shortcutRegistered: registered })
-    if (status().appStore && native.autoLaunch)
-      await post('/api/preferences', { autoLaunch: await native.autoLaunch.isEnabled() })
-    await syncMenuBar()
-    if (!registered) errorMessage.set('A shortcut is already in use by another app')
+    try {
+      loadInitialState()
+      const shortcuts = native.shortcuts
+      if (!shortcuts) throw new Error('Native shortcuts are unavailable')
+      await shortcuts.register('barista.caffeinate', 'Cmd+Shift+C')
+      if (!status().appStore) await shortcuts.register('barista.menubar', 'Cmd+Shift+B')
+      const registered = await shortcuts.isRegistered('barista.caffeinate')
+        && (status().appStore === true || await shortcuts.isRegistered('barista.menubar'))
+      const menubar = native.menubar
+      if (!menubar) throw new Error('Native menu bar state is unavailable')
+      status.set({ ...status(), shortcutRegistered: registered })
+      if (status().appStore && native.autoLaunch)
+        await post('/api/preferences', { autoLaunch: await native.autoLaunch.isEnabled() })
+      await syncMenuBar({ syncTray: false })
+      await syncTray()
+      if (!registered) errorMessage.set('A shortcut is already in use by another app')
+    }
+    catch (error) {
+      console.error('[barista] native init failed:', error)
+      errorMessage.set(`Native setup failed: ${(error as Error).message}`)
+    }
   })
 
   // Refresh countdown and battery status every second; native icon animation
   // and menu-bar events run natively without redundant per-second IPC.
   useInterval(async () => {
     await refresh()
+    if (!status().nativeReady)
+      await syncMenuBar({ syncTray: false })
     await syncTray()
   }, 1000)
 </script>

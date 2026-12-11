@@ -9,7 +9,6 @@ import type { MenuBarApp } from '@stacksjs/stx/menubar'
 import type { MenuBarState } from './src/menu-bar'
 import type { BaristaPreferences } from './src/preferences'
 import { resolve } from 'node:path'
-import process from 'node:process'
 import { getHostBatteryInfo } from '@stacksjs/stx/desktop'
 import { createMenuBarApp } from '@stacksjs/stx/menubar'
 import pkg from './package.json' with { type: 'json' }

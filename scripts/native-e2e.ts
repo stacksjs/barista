@@ -54,13 +54,15 @@ let url = ''
 
 async function until<T>(read: () => T | Promise<T>, accepts: (value: T) => boolean): Promise<T> {
   const deadline = Date.now() + 20_000
+  let last: T | undefined
   while (Date.now() < deadline) {
-    const value = await read()
-    if (accepts(value)) return value
+    last = await read()
+    if (accepts(last)) return last
     if (child?.exitCode !== null) throw new Error(`Barista exited early: ${output}`)
     await Bun.sleep(100)
   }
-  throw new Error(`Native E2E timed out: ${output}`)
+  const pids = child ? Bun.spawnSync(['/usr/bin/pgrep', '-P', String(child.pid)]).stdout.toString().trim() : ''
+  throw new Error(`Native E2E timed out (children=${pids || 'none'}, last=${JSON.stringify(last)}): ${output}`)
 }
 
 async function start() {
