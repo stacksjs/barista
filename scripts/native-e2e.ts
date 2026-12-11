@@ -186,12 +186,39 @@ try {
   assert.equal((await status()).active, true)
   assert(ownedAssertions().some(line => line.includes('PreventUserIdleDisplaySleep')))
   assert(ownedAssertions().some(line => line.includes('PreventUserIdleSystemSleep')))
-  await until(status, state => state.trayAnimating === true && state.trayFrameCount === 8)
+  const activeTray = await fetch(`${url}/api/tray`).then(response => response.json()) as { iconFrames: string[] | null }
+  assert.equal(Array.isArray(activeTray.iconFrames) && activeTray.iconFrames.length, 8)
+  const reduceMotion = Bun.spawnSync([
+    '/usr/bin/osascript',
+    '-l',
+    'JavaScript',
+    '-e',
+    'ObjC.import("AppKit"); $.NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceMotion',
+  ]).stdout.toString().trim() === 'true'
+  if (reduceMotion) {
+    await Bun.sleep(1500)
+    assert.equal((await status()).trayAnimating, false, 'Reduce Motion must suppress native tray animation')
+  }
+  else {
+    await until(status, state => state.trayAnimating === true && state.trayFrameCount === 8)
+    await post('/api/preferences', { animateSteam: false })
+    await until(status, state => state.trayAnimating === false)
+    await post('/api/preferences', { animateSteam: true })
+    await until(status, state => state.trayAnimating === true && state.trayFrameCount === 8)
+  }
   await post('/api/preferences', { animateSteam: false })
-  await until(status, state => state.trayAnimating === false)
+  const staticTray = await fetch(`${url}/api/tray`).then(response => response.json()) as { iconFrames: string[] | null }
+  assert.equal(staticTray.iconFrames, null)
   await post('/api/preferences', { animateSteam: true })
-  await until(status, state => state.trayAnimating === true && state.trayFrameCount === 8)
-  steps.push('keep-awake owns real macOS display and idle assertions and drives native steam animation')
+  const resumedTray = await fetch(`${url}/api/tray`).then(response => response.json()) as { iconFrames: string[] | null }
+  assert.equal(Array.isArray(resumedTray.iconFrames) && resumedTray.iconFrames.length, 8)
+  if (!reduceMotion)
+    await until(status, state => state.trayAnimating === true && state.trayFrameCount === 8)
+  steps.push(
+    reduceMotion
+      ? 'keep-awake owns real macOS display and idle assertions and honors Reduce Motion'
+      : 'keep-awake owns real macOS display and idle assertions and drives native steam animation',
+  )
 
   await post('/api/preferences', { allowDisplaySleep: true })
   assert.equal(ownedAssertions().some(line => line.includes('PreventUserIdleDisplaySleep')), false)
