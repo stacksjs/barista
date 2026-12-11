@@ -1,5 +1,19 @@
 # Changelog
 
+[Compare changes](https://github.com/stacksjs/barista/compare/v0.0.14...v0.0.15)
+
+## 🐛 Bug Fixes
+
+- preserve App Store build define and harden native bridge initialization ([1080b3c](https://github.com/stacksjs/barista/commit/1080b3c)) _(by Chris)_
+
+## ✅ Tests
+
+- make native E2E steam animation check Reduce Motion aware ([790210a](https://github.com/stacksjs/barista/commit/790210a)) _(by Chris)_
+
+## Contributors
+
+- _Chris_
+
 [Compare changes](https://github.com/stacksjs/barista/compare/v0.0.13...v0.0.14)
 
 ## ✨ Features
