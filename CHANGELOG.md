@@ -1,5 +1,15 @@
 # Changelog
 
+[Compare changes](https://github.com/stacksjs/barista/compare/v0.0.15...v0.0.16)
+
+## 🐛 Bug Fixes
+
+- opt updater qualification into macOS notarization trust and guard App Store login query ([5b7239d](https://github.com/stacksjs/barista/commit/5b7239d)) _(by Chris)_
+
+## Contributors
+
+- _Chris_
+
 [Compare changes](https://github.com/stacksjs/barista/compare/v0.0.14...v0.0.15)
 
 ## 🐛 Bug Fixes
