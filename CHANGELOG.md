@@ -1,5 +1,19 @@
 # Changelog
 
+[Compare changes](https://github.com/stacksjs/barista/compare/v0.0.13...v0.0.14)
+
+## ✨ Features
+
+- animate menu bar steam and add battery guard, display sleep toggle, session extensions, and menu bar timer ([74ee494](https://github.com/stacksjs/barista/commit/74ee494)) _(by Chris)_
+
+## 🔧 Chores
+
+- update deps ([c1c3117](https://github.com/stacksjs/barista/commit/c1c3117)) _(by Chris)_
+
+## Contributors
+
+- _Chris_
+
 [Compare changes](https://github.com/stacksjs/barista/compare/v0.0.12...v0.0.13)
 
 ## 🐛 Bug Fixes
